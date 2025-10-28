@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Telcel - Ejemplo (HTML + CSS)</title>
+  <meta name="description" content="Página de ejemplo tipo Telcel construida solo con HTML y CSS.">
+  <!-- Fuente desde Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================
+       VARIABLES Y RESET
+       ========================= */
+    :root{
+      --brand:#0070c9;           /* color principal (puedes cambiar) */
+      --accent:#00a3ff;
+      --muted:#6b7280;
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --radius:12px;
+      --max-width:1100px;
+      --shadow: 0 6px 18px rgba(8,30,60,0.08);
+      --glass: rgba(255,255,255,0.6);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#05204a;
+      background: linear-gradient(180deg,var(--bg),#eef4fb 60%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    img{max-width:100%;display:block}
+
+    /* ================
+       CONTAINER
+       ================ */
+    .container{
+      width:92%;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    /* ================
+       HEADER
+       ================ */
+    header{
+      background:transparent;
+      padding:18px 0;
+      position:sticky;
+      top:0;
+      z-index:60;
+      backdrop-filter: blur(6px);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background: linear-gradient(135deg,var(--brand),var(--accent));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      box-shadow: var(--shadow);
+      flex-shrink:0;
+    }
+    .brand h1{font-size:1.05rem;margin:0}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:0.95rem}
+    .cta{
+      background:var(--brand);
+      color:white;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow: 0 6px 18px rgba(0,112,201,0.16);
+    }
+
+    /* ================
+       HERO
+       ================ */
+    .hero{
+      padding:44px 0 28px;
+      display:flex;
+      gap:28px;
+      align-items:center;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:20px;
+      align-items:center;
+    }
+    .hero-left{padding:4px 6px}
+    .kicker{
+      display:inline-block;
+      background:linear-gradient(90deg,#e6f6ff,#f0fbff);
+      color:var(--brand);
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:0.85rem;
+      margin-bottom:12px;
+    }
+    .hero h2{font-size:1.9rem;margin:8px 0 12px;line-height:1.05}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:700;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+    .btn-primary{background:var(--brand);color:white}
+    .btn-outline{border:1px solid rgba(5,32,74,0.06);background:transparent;color:var(--brand)}
+
+    /* HERO CARD (mock de dispositivo/imagen) */
+    .visual{
+      border-radius:16px;
+      padding:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.7));
+      box-shadow: var(--shadow);
+      display:flex;align-items:center;justify-content:center;
+      min-height:220px;
+    }
+    .mock-phone{
+      width:220px;height:380px;border-radius:20px;background:linear-gradient(180deg,#ffffff,#f3f7fb);
+      display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(7,45,89,0.04);
+    }
+    .mock-header{height:44px;background:linear-gradient(90deg,var(--brand),var(--accent));color:white;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .mock-screen{flex:1;padding:16px;display:grid;place-items:center;color:var(--muted);font-size:0.9rem}
+
+    /* ================
+       PLANES / CARDS
+       ================ */
+    .plans{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+      margin:26px 0 36px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+    .plan-grid{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:14px;
+    }
+    .plan{
+      border-radius:12px;padding:16px;background:linear-gradient(180deg,#fff,#fbfdff);
+      border:1px solid rgba(5,32,74,0.04);
+    }
+    .plan h3{margin:0 0 6px}
+    .price{font-size:1.4rem;font-weight:800;color:var(--brand);margin:8px 0}
+    .plan ul{padding-left:18px;color:var(--muted);margin:8px 0 12px}
+    .plan .choose{
+      display:inline-block;padding:10px 12px;border-radius:10px;text-decoration:none;background:var(--brand);color:#fff;font-weight:700;
+    }
+
+    /* ================
+       SECCIÓN DE SERVICIOS
+       ================ */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0 30px}
+    .service{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(5,32,74,0.03)}
+    .service h4{margin:8px 0}
+
+    /* ================
+       CONTACT / FOOTER
+       ================ */
+    .contact{
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:18px;
+      margin-bottom:40px;
+    }
+    form{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+    form label{display:block;font-weight:600;margin-bottom:8px}
+    form input, form select, form textarea{
+      width:100%;padding:10px;border-radius:8px;border:1px solid rgba(7,24,48,0.06);margin-bottom:12px;font-size:0.95rem;
+    }
+    footer{padding:24px 0;color:var(--muted);border-top:1px solid rgba(7,24,48,0.04)}
+    .legal{font-size:0.9rem}
+
+    /* ================
+       RESPONSIVE
+       ================ */
+    @media (min-width:720px){
+      .hero-grid{grid-template-columns: 1fr 420px}
+      .plans{grid-template-columns:1fr}
+      .plan-grid{grid-template-columns: repeat(3,1fr)}
+      .services{grid-template-columns:repeat(3,1fr)}
+      .contact{grid-template-columns:1fr 360px}
+    }
+    @media (max-width:719px){
+      nav ul{display:none}
+      .hero h2{font-size:1.4rem}
+      .plan-grid{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr}
+      .container{width:95%}
+      .brand h1{font-size:0.95rem}
+    }
+
+    /* Pequeños toques */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="banner">
+      <a class="brand" href="#" aria-label="Telcel ejemplo - inicio">
+        <div class="logo" aria-hidden="true">T</div>
+        <div>
+          <h1>Telcel <span style="font-weight:400;color:var(--muted);font-size:0.9rem">Ejemplo</span></h1>
+        </div>
+      </a>
+
+      <nav role="navigation" aria-label="Principal">
+        <ul>
+          <li><a href="#planes">Planes</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <a class="cta" href="#contacto">Contrata ahora</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <span class="kicker">Promoción</span>
+          <h2 id="hero-title">Conéctate con velocidad 5G y planes para todos</h2>
+          <p>Disfruta de datos ilimitados desde tu celular, llamadas y entretenimiento en tu plan. Contrata en línea y recibe activación inmediata.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#planes">Ver planes</a>
+            <a class="btn btn-outline" href="#servicios">Ver servicios</a>
+          </div>
+
+          <!-- resumen rápido -->
+          <div style="margin-top:18px;font-size:0.95rem;color:var(--muted);">
+            <strong>Desde</strong> <span style="font-weight:800;color:var(--brand)">$299/mes</span> • Activación en línea
+          </div>
+        </div>
+
+        <div class="visual" aria-hidden="true">
+          <div class="mock-phone" role="img" aria-label="Mock de aplicación Telcel">
+            <div class="mock-header">Telcel App</div>
+            <div class="mock-screen">
+              <div class="center muted">Imagen de ejemplo<br>App · Facturación · Soporte</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN PLANES -->
+    <section id="planes" class="container" aria-labelledby="planes-title">
+      <h2 id="planes-title">Nuestros planes</h2>
+      <p class="muted">Planes diseñados para navegar, trabajar y entretenerte sin interrupciones.</p>
+
+      <div class="plans">
+        <div class="card">
+          <div class="plan-grid">
+            <article class="plan" aria-labelledby="plan1">
+              <h3 id="plan1">Esencial</h3>
+              <div class="price">$299 / mes</div>
+              <ul>
+                <li>10 GB de datos</li>
+                <li>Llamadas y SMS ilimitados</li>
+                <li>Red 4G</li>
+              </ul>
+              <a class="choose" href="#contacto" role="button">Contratar</a>
+            </article>
+
+            <article class="plan" aria-labelledby="plan2">
+              <h3 id="plan2">Familiar</h3>
+              <div class="price">$499 / mes</div>
+              <ul>
+                <li>40 GB de datos</li>
+                <li>2 líneas adicionales</li>
+                <li>Streaming incluido</li>
+              </ul>
+              <a class="choose" href="#contacto">Contratar</a>
+            </article>
+
+            <article class="plan" aria-labelledby="plan3">
+              <h3 id="plan3">Ilimitado 5G</h3>
+              <div class="price">$799 / mes</div>
+              <ul>
+                <li>Datos ilimitados</li>
+                <li>Prioridad 5G</li>
+                <li>Roaming en EUA incluido</li>
+              </ul>
+              <a class="choose" href="#contacto">Contratar</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="container" aria-labelledby="servicios-title">
+      <h2 id="servicios-title">Servicios</h2>
+      <p class="muted">Herramientas y servicios para que saques más provecho a tu línea.</p>
+
+      <div class="services" role="list">
+        <div class="service" role="listitem">
+          <h4>Pago en línea</h4>
+          <p class="muted">Paga tu factura desde la app o la web en minutos.</p>
+        </div>
+        <div class="service" role="listitem">
+          <h4>Soporte 24/7</h4>
+          <p class="muted">Chat, llamadas y centro de ayuda disponibles todo el día.</p>
+        </div>
+        <div class="service" role="listitem">
+          <h4>Roaming</h4>
+          <p class="muted">Conéctate en el extranjero con planes especiales.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="container" aria-labelledby="contacto-title">
+      <h2 id="contacto-title">Contacto / Contratación</h2>
+      <p class="muted">Completa tus datos y un asesor se pondrá en contacto.</p>
+
+      <div class="contact">
+        <form aria-label="Formulario de contacto (ejemplo)">
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" type="text" placeholder="Tu nombre" required>
+
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" type="tel" placeholder="55 1234 5678" required>
+
+          <label for="plan">Plan de interés</label>
+          <select id="plan">
+            <option>Esencial - $299</option>
+            <option>Familiar - $499</option>
+            <option>Ilimitado 5G - $799</option>
+          </select>
+
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" rows="4" placeholder="¿Tienes dudas o prefieres que te llamemos?"></textarea>
+
+          <!-- Nota: sin JS, el form no enviará a un backend (es demo). -->
+          <button class="btn btn-primary" type="button" onclick="alert('Formulario de ejemplo: añade backend o mailto para enviar')">Enviar</button>
+        </form>
+
+        <aside class="card" aria-label="Información de atención">
+          <h3>Atención</h3>
+          <p class="muted">Lunes a domingo · 08:00 - 22:00</p>
+          <p style="margin-top:12px"><strong>Teléfono:</strong> 55 1234 5678</p>
+          <p><strong>Chat:</strong> Disponible en la app</p>
+          <div style="margin-top:14px">
+            <a class="btn btn-outline" href="#">Ver tiendas</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong>Telcel - Ejemplo</strong>
+          <div class="legal muted">© <span id="year"></span> Todos los derechos reservados</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <a href="#" class="muted">Aviso de privacidad</a>
+          <a href="#" class="muted">Términos</a>
+          <a href="#" class="muted">Ayuda</a>
+        </div>
+      </div>
+
+      <div class="muted" style="font-size:0.9rem">.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
